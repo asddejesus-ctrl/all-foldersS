@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <title>⚡ HYPE FOLDERS · dark vault edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <script src="config.js"></script>
+    <style>
+        :root {
+            --bg-dark: #090912;
+            --bg-surface: rgba(18, 18, 32, 0.78);
+            --bg-card: rgba(22, 22, 40, 0.72);
+            --bg-card-hover: rgba(30, 29, 54, 0.92);
+            --border-subtle: rgba(148, 163, 255, 0.14);
+            --border-glow: rgba(139, 92, 246, 0.55);
+            --text-main: #f4f5ff;
+            --text-muted: #9ea3c7;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #22d3ee;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #22d3ee 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.14), transparent 50%);
+            min-height: 100vh;
+            color: var(--text-main);
+            padding: 1.2rem 1rem 3rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Grelha subtil de fundo */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            z-index: 0;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--accent-gradient);
+            z-index: 2000;
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.75);
+            transition: width 0.08s linear;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes cardEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(26px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes spotlightFade {
+            from { opacity: 0.35; transform: translateX(12px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.55; }
+        }
+
+        .container {
+            max-width: 1380px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Cabeçalho novo em barra de vidro escuro */
+        .topbar {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 1.05rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.65);
+            position: sticky;
+            top: 0.8rem;
+            z-index: 100;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .topbar.is-stuck {
+            border-color: rgba(139, 92, 246, 0.38);
+            box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.82);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 22px rgba(139, 92, 246, 0.45);
+        }
+        .brand-text h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+        .brand-text p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-secondary);
+            display: inline-block;
+            animation: pulseDot 2s infinite ease-in-out;
+        }
+
+        .tg-pill {
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #ffffff;
+            padding: 0.62rem 1.25rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: all 0.25s ease;
+        }
+        .tg-pill i.fa-telegram-plane {
+            color: var(--accent-secondary);
+            font-size: 1.2rem;
+            transition: transform 0.25s ease;
+        }
+        .tg-pill:hover {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(139, 92, 246, 0.55);
+        }
+        .tg-pill:hover i.fa-telegram-plane {
+            color: #fff;
+            transform: translate(2px, -2px);
+        }
+
+        /* Faixa carrossel contínua (Ticker) */
+        .marquee-strip {
+            margin-top: 1.25rem;
+            background: rgba(16, 16, 30, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            padding: 0.65rem 0;
+            position: relative;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 36s linear infinite;
+        }
+        .marquee-strip:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.3rem 1.1rem;
+            margin: 0 0.35rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .marquee-item:hover {
+            background: rgba(139, 92, 246, 0.22);
+            border-color: var(--border-glow);
+            transform: translateY(-1px);
+        }
+        .marquee-price {
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        /* Secção de Carrossel em Destaque (Spotlight) */
+        .spotlight-section {
+            margin-top: 1.8rem;
+            background: linear-gradient(145deg, rgba(24, 22, 46, 0.88), rgba(14, 15, 28, 0.92));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 28px;
+            padding: 1.4rem;
+            box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+        }
+        .spotlight-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+            flex-wrap: wrap;
+        }
+        .spotlight-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-secondary);
+        }
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .carousel-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .carousel-btn:hover {
+            background: var(--accent-primary);
+            border-color: transparent;
+            transform: scale(1.06);
+        }
+
+        .spotlight-stage {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            animation: spotlightFade 0.35s ease;
+        }
+        .spotlight-media {
+            border-radius: 20px;
+            overflow: hidden;
+            background: #101020;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .spotlight-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .spotlight-info h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .spotlight-price {
+            background: var(--accent-gradient);
+            color: #fff;
+            padding: 0.28rem 0.95rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .spotlight-info p {
+            color: var(--text-muted);
+            margin: 0.75rem 0 1.25rem;
+            line-height: 1.55;
+            font-size: 0.95rem;
+            max-width: 620px;
+        }
+        .spotlight-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 420px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 1.15rem;
+        }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .carousel-dot.active {
+            width: 24px;
+            background: var(--accent-gradient);
+        }
+
+        /* Cabeçalho da grelha principal */
+        .section-heading {
+            margin: 2.3rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .section-heading h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+        .section-heading span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+        }
+
+        /* Grelha de produtos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 1.1rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(26px) scale(0.97);
+        }
+        .product-card.is-visible {
+            animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: var(--stagger, 0ms);
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+            box-shadow: 0 24px 46px -14px rgba(109, 40, 217, 0.35);
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .img-wrapper {
+            border-radius: 17px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            background: #0e0e1c;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            max-height: 245px;
+        }
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.45s ease;
+            background: #101020;
+        }
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.04);
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+        .price {
+            background: rgba(139, 92, 246, 0.18);
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            padding: 0.22rem 0.8rem;
+            border-radius: 999px;
+            color: #e9d5ff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .description {
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0.5rem 0 1.15rem;
+            font-size: 0.88rem;
+            flex: 1;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 9px;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 0.78rem 0.95rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            flex: 1 1 0;
+            min-width: 105px;
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-preview {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .btn-preview:hover {
+            background: rgba(34, 211, 238, 0.14);
+            border-color: rgba(34, 211, 238, 0.45);
+            color: #a5f3fc;
+        }
+
+        .btn-buy {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.6);
+        }
+        .btn-buy:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -6px rgba(139, 92, 246, 0.75);
+        }
+
+        /* Botão voltar ao topo */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.4rem;
+            right: 1.4rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: all 0.25s ease;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Modais em tema escuro */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 4, 10, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            padding: 1rem;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-card {
+            max-width: 700px;
+            width: 100%;
+            background: #131324;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.85);
+            transform: scale(0.95) translateY(12px);
+            transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+            max-height: 94vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-main);
+        }
+        .active .modal-card {
+            transform: scale(1) translateY(0);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.15rem;
+            flex-shrink: 0;
+        }
+        .modal-header h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .close-modal {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+        .modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 4px;
+        }
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 10px; }
+        .modal-body::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 10px; }
+
+        .modal-view-animate {
+            animation: modalPop 0.26s ease both;
+        }
+
+        .preview-media {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #090912;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-media img, .preview-media video {
+            width: 100%;
+            height: auto;
+            max-height: 65vh;
+            object-fit: contain;
+            border-radius: 18px;
+        }
+
+        .buy-product-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.15rem;
+            padding: 0.85rem 1rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .buy-product-info .buy-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #fff;
+        }
+        .buy-product-info .buy-price {
+            background: var(--accent-gradient);
+            padding: 0.25rem 0.95rem;
+            border-radius: 999px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .payment-option-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 0.9rem 1.15rem;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-main);
+            text-align: left;
+            width: 100%;
+        }
+        .payment-option-btn:hover {
+            background: rgba(139, 92, 246, 0.16);
+            border-color: var(--border-glow);
+            transform: translateX(4px);
+        }
+        .payment-option-btn i:first-child {
+            font-size: 1.45rem;
+            width: 2rem;
+            text-align: center;
+            color: var(--accent-secondary);
+        }
+        .payment-option-btn .option-label {
+            flex: 1;
+        }
+        .payment-option-btn .option-arrow {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .gc-title {
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.98rem;
+        }
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 0.65rem;
+            margin-top: 0.85rem;
+        }
+        .network-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 0.86rem;
+        }
+        .network-item:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: var(--border-glow);
+            transform: translateY(-2px);
+        }
+        .network-item i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--accent-secondary);
+        }
+
+        .back-to-options {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.45rem 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+            margin-top: 0.8rem;
+        }
+        .back-to-options:hover {
+            color: #fff;
+            transform: translateX(-3px);
+        }
+
+        .btn-dm {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            padding: 0.92rem 1.6rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 24px -6px rgba(139, 92, 246, 0.65);
+            width: 100%;
+            margin-top: 0.8rem;
+        }
+        .btn-dm:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        .btn-dm i {
+            font-size: 1.3rem;
+        }
+
+        .dm-proof-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 1.15rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .dm-info {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            padding: 0.85rem 1rem;
+            border-radius: 14px;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #e2e4ff;
+            line-height: 1.45;
+        }
+
+        .footer-wave {
+            margin-top: 3.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            opacity: 0.7;
+        }
+        .footer-wave i.fa-gem {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 720px) {
+            .spotlight-stage {
+                grid-template-columns: 1fr;
+            }
+            .spotlight-media {
+                max-height: 230px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0.8rem 0.8rem 2.2rem; }
+            .topbar { padding: 0.95rem 1.1rem; border-radius: 20px; }
+            .brand-text h1 { font-size: 1.25rem; }
+            .tg-pill { padding: 0.52rem 1rem; font-size: 0.82rem; }
+            .product-card { padding: 0.95rem; border-radius: 20px; }
+            .img-wrapper { min-height: 155px; max-height: 210px; }
+            .modal-card { padding: 1.2rem; border-radius: 22px; }
+            .network-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="container">
+        <header class="topbar" id="mainTopbar">
+            <div class="brand">
+                <div class="brand-mark"><i class="fas fa-bolt"></i></div>
+                <div class="brand-text">
+                    <h1>hype folders</h1>
+                    <p><span class="live-dot"></span> instant preview · buy now</p>
+                </div>
+            </div>
+            <a href="https://t.me/hypesalles" target="_blank" class="tg-pill">
+                <i class="fab fa-telegram-plane"></i>
+                <span>@hypesalles</span>
+                <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.72rem; opacity: 0.8;"></i>
+            </a>
+        </header>
+
+        <!-- Carrossel contínuo de destaques -->
+        <div class="marquee-strip" aria-label="Trending folders">
+            <div class="marquee-track" id="marqueeTrack"></div>
+        </div>
+
+        <!-- Carrossel interativo em destaque -->
+        <section class="spotlight-section" aria-label="Featured folder carousel">
+            <div class="spotlight-top">
+                <span class="spotlight-label"><i class="fas fa-fire"></i> Spotlight Carousel</span>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevSlideBtn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn" id="nextSlideBtn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div id="spotlightStage"></div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </section>
+
+        <div class="section-heading">
+            <h3>All Folders</h3>
+            <span id="folderCountBadge">39 items</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="footer-wave">
+            <i class="fas fa-circle" style="font-size: 0.28rem;"></i>
+            <i class="fas fa-gem"></i>
+            <i class="fas fa-circle" style="font-size: 0.28rem;"></i>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Preview</h3>
+                <button class="close-modal" id="closePreviewBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-media" id="previewContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="buyModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="buyModalTitle">💎 Complete your purchase</h3>
+                <button class="close-modal" id="closeBuyBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="buyModalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            const TELEGRAM_USERNAME = "hypesalles";
+
+            const products = [
+                { id: 1, name: "MOM AND SON", price: 40, description: "MOM AND SON GET FUCKED BEST STUFF 30GB.", image: "assets/1.jpeg", preview: "assets/videos/1.mp4" },
+                { id: 2, name: "AMELIA BLONDE", price: 35, description: "50GB REAL GIRL , SEX AND CP.", image: "assets/2.jpeg", preview: "assets/videos/2.mp4" },
+                { id: 3, name: "ALL TEENS 1TB", price: 100, description: "MOORE THAN 120.000 FILES OF TEENS RARE.", image: "assets/3.jpeg", preview: "assets/videos/40.mp4" },
+                { id: 4, name: "RAPE TEEN", price: 35, description: "RARE RAPE TEEN / 20GB NEW STUFF .", image: "assets/4.jpeg", preview: "assets/videos/4.mp4" },
+                { id: 5, name: "OMEGLE FULL", price: 85, description: "MORE THAN 120GB.", image: "assets/5.jpeg", preview: "assets/videos/5.mp4" },
+                { id: 6, name: "HIGH SCHOOL TEEN", price: 35, description: "HIGH SCHOOL MORE THAN 35GB.", image: "assets/6.jpeg", preview: "assets/videos/IMG_0969.mp4" },
+                { id: 7, name: "ALL CONTENT 30TB", price: 200, description: "ALL CP / ALL TEENS / ALL VIP CHANNELS AND UPDATES EVERY WEEK.", image: "assets/7.jpeg", preview: "assets/videos/7.mp4" },
+                { id: 8, name: "LIZZY AND BRO", price: 35, description: "MORE THAN 45GB.", image: "assets/8.jpeg", preview: "assets/videos/8.mp4" },
+                { id: 9, name: "CP 1", price: 40, description: " BEST CP MORE THAN 25GB.", image: "assets/9.jpeg", preview: "assets/videos/9.mp4" },
+                { id: 10, name: "CP 3", price: 35, description: "MORE THAN 30GB.", image: "assets/00.jpeg", preview: "assets/videos/10.mp4" },
+                { id: 11, name: "PREMIUM VIP 8-17🔥", price: 40, description: "MORE THAN 1590 VIDEOS.", image: "assets/11.jpeg", preview: "assets/videos/11.mp4" },
+                { id: 12, name: "DESIRE GARCIA", price: 35, description: "MORE THAN 30GB.", image: "assets/12.jpeg", preview: "assets/videos/12.mp4" },
+                { id: 13, name: "INAVAK AND BRO", price: 35, description: "MORE THAN 45GB.", image: "assets/13.jpeg", preview: "assets/videos/13.mp4" },
+                { id: 14, name: "ALL CP 2TB", price: 120, description: "ALL 40 CP FOLDERS RARE AND ALL VIP GROUP.", image: "assets/14.jpeg", preview: "assets/videos/14.mp4" },
+                { id: 15, name: "AYUMI TEEN", price: 35, description: "POSI LEAKS BEST TEEN MORE THAN 20GB.", image: "assets/15.jpeg", preview: "assets/videos/15.mp4" },
+                { id: 16, name: "AVA SHIT", price: 35, description: "SNAPGOD SHIT MORE THAN 30GB.", image: "assets/16.jpeg", preview: "assets/videos/16.mp4" },
+                { id: 17, name: "13-17 TEEN", price: 45, description: "MORE THAN 5900 VIDEOS.", image: "assets/17.jpeg", preview: "assets/videos/17.mp4" },
+                { id: 18, name: "DARKZEID", price: 40, description: "FRESH LEAKS FROM 2026 – 35GB OF EXCLUSIVE CONTENT.", image: "assets/18.jpeg", preview: "assets/videos/18.mp4" },
+                { id: 19, name: "IZZY ZOO", price: 40, description: "MEGA PACK  IZZY AND DOG – 80GB.", image: "assets/19.jpeg", preview: "assets/videos/19.mp4" },
+                { id: 20, name: "SNAPGOD FULL", price: 75, description: "ULTRA HD SNAPGOD COLLECTION – 530GB.", image: "assets/20.jpeg", preview: "assets/videos/20.mp4" },
+                { id: 21, name: "EMMI SELLERS", price: 35, description: "BEST TEENS – 25GB.", image: "assets/21.jpeg", preview: "assets/videos/21.mp4" },
+                { id: 22, name: "TEENS CP", price: 45, description: "REAL CP LEAKS – 40GB OF INTIMATE CONTENT.", image: "assets/22.jpeg", preview: "assets/videos/22.mp4" },
+                { id: 23, name: "NEW STUFF PYT", price: 70, description: "TOP 114 FOLDERS OF TEENS – 300GB.", image: "assets/23.jpeg", preview: "assets/videos/23.mp4" },
+                { id: 24, name: "CP FATHER DAUGHTER", price: 45, description: "GOLD EDITION – 60GB OF RARE CP CONTENT.", image: "assets/24.jpeg", preview: "assets/videos/24.mp4" },
+                { id: 25, name: "SNAPCHAT LEAKS", price: 35, description: "SNAPCHAT LEAKS – 200GB OF EXCLUSIVE SNAPS.", image: "assets/25.jpeg", preview: "assets/videos/25.mp4" },
+                { id: 26, name: "BABY ASHLEY", price: 35, description: "TIKTOK STARS LEAKS – 55GB OF HOT CONTENT.", image: "assets/26.jpeg", preview: "assets/videos/26.mp4" },
+                { id: 27, name: "AXIOUS PANDA", price: 150, description: "500GB MEGA PACK – ALL TEENS, CP, VIP, AND MORE.", image: "assets/27.jpeg", preview: "assets/videos/27.mp4" },
+                { id: 28, name: "ALL PYT STUFF", price: 100, description: "MEGA BUNDLE - ALL PYT STUFF COMPLETE COLLECTION.", image: "assets/28.jpeg", preview: "" },
+                { id: 29, name: "BLOWJOB", price: 40, description: "BUNDLE - BLOWJOB MEGA COLLECTION.", image: "assets/29.jpeg", preview: "assets/videos/29.mp4" },
+                { id: 30, name: "ANIMAL AND YOUNG GIRLS", price: 45, description: "BUNDLE - ANIMAL AND YOUNG GIRLS ULTIMATE PACK.", image: "assets/30.jpeg", preview: "assets/videos/30.mp4" },
+                { id: 31, name: "GERMAN TEENS", price: 40, description: "BUNDLE - GERMAN TEENS EXCLUSIVE VAULT.", image: "assets/31.jpeg", preview: "assets/videos/31.mp4" },
+                { id: 32, name: "ELLE GOODMAN", price: 35, description: "BUNDLE - ELLE GOODMAN COMPLETE FOLDER.", image: "assets/32.jpeg", preview: "assets/videos/32.mp4" },
+                { id: 33, name: "SKI WHITE TEENS", price: 35, description: "BUNDLE - SKI WHITE TEENS FULL COLLECTION.", image: "assets/33.jpeg", preview: "assets/videos/33.mp4" },
+                { id: 34, name: "SKI LATINA PYT", price: 35, description: "BUNDLE - SKI LATINA PYT INTENSE PACK.", image: "assets/34.jpeg", preview: "assets/videos/34.mp4" },
+                { id: 35, name: "SKI BLACK PYT", price: 35, description: "BUNDLE - SKI BLACK PYT RARE FILES.", image: "assets/35.jpeg", preview: "assets/videos/35.mp4" },
+                { id: 36, name: "ALL VIP GROUPS", price: 100, description: "BUNDLE - ALL VIP GROUPS ACCESS COMBO.", image: "assets/36.jpeg", preview: "" },
+                { id: 37, name: "ULTIMATE TEENS COLLECTION", price: 120, description: "ULTIMATE BUNDLE - COMPLETE TEENS COLLECTION VAULT.", image: "assets/37.jpeg", preview: "" },
+                { id: 38, name: "GAY CP YOUNG", price: 45, description: "BUNDLE - GAY CP YOUNG EXCLUSIVE FILES.", image: "assets/38.jpeg", preview: "assets/videos/38.mp4" },
+                { id: 39, name: "BROTHER AND SIS", price: 45, description: "BUNDLE - BROTHER AND SIS BEST FOLDERS.", image: "assets/39.jpeg", preview: "assets/videos/39.mp4" }
+            ];
+
+            const methodIcons = {
+                pix: 'fa-qrcode',
+                card: 'fa-credit-card',
+                applepay: 'fa-apple-pay',
+                googlepay: 'fa-google-pay',
+                crypto: 'fa-coins',
+                paypal: 'fa-paypal',
+                giftcard: 'fa-gift'
+            };
+
+            function isVideoUrl(url) {
+                if (!url) return false;
+                const ext = ['.mp4', '.webm', '.mov', '.avi', '.mkv', '.ogg'];
+                return ext.some(e => url.toLowerCase().includes(e));
+            }
+
+            function openTelegramDM(message) {
+                const encoded = encodeURIComponent(message);
+                const link = `https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`;
+                window.open(link, '_blank');
+            }
+
+            // 1. Faixa carrossel contínua (Ticker)
+            const marqueeTrack = document.getElementById('marqueeTrack');
+            function renderMarquee() {
+                if (!marqueeTrack) return;
+                const sample = products.slice(0, 12);
+                const doubled = [...sample, ...sample];
+                marqueeTrack.innerHTML = doubled.map(p => `
+                    <div class="marquee-item" data-buy='${JSON.stringify({id:p.id, name:p.name, price:p.price})}'>
+                        <i class="fas fa-folder-open" style="color: var(--accent-primary);"></i>
+                        <span>${p.name}</span>
+                        <span class="marquee-price">$${p.price.toFixed(2)}</span>
+                    </div>
+                `).join('');
+            }
+            renderMarquee();
+
+            // 2. Carrossel interativo em destaque (Spotlight)
+            const featuredIds = [7, 3, 27, 14, 5, 20];
+            const featuredProducts = featuredIds
+                .map(id => products.find(p => p.id === id))
+                .filter(Boolean);
+
+            const spotlightStage = document.getElementById('spotlightStage');
+            const carouselDots = document.getElementById('carouselDots');
+            const prevSlideBtn = document.getElementById('prevSlideBtn');
+            const nextSlideBtn = document.getElementById('nextSlideBtn');
+            let currentSlide = 0;
+            let carouselTimer = null;
+
+            function renderSpotlight(index) {
+                if (!spotlightStage || !featuredProducts.length) return;
+                currentSlide = (index + featuredProducts.length) % featuredProducts.length;
+                const p = featuredProducts[currentSlide];
+                const priceFmt = p.price.toFixed(2);
+                const hasPreview = p.preview && p.preview.trim() !== '';
+
+                spotlightStage.innerHTML = `
+                    <div class="spotlight-stage">
+                        <div class="spotlight-media">
+                            <img src="${p.image}" alt="${p.name}"
+                                 onerror="this.style.backgroundColor='#101020'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23101020%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%239ea3c7%22%3EImage not found%3C/text%3E%3C/svg%3E';" />
+                        </div>
+                        <div class="spotlight-info">
+                            <h2>
+                                <span>${p.name}</span>
+                                <span class="spotlight-price">$${priceFmt}</span>
+                            </h2>
+                            <p>${p.description}</p>
+                            <div class="spotlight-actions">
+                                ${hasPreview ? `<button class="btn btn-preview" data-preview='${JSON.stringify({name:p.name, url:p.preview})}'><i class="fas fa-eye"></i> Preview</button>` : ''}
+                                <button class="btn btn-buy" data-buy='${JSON.stringify({id:p.id, name:p.name, price:p.price})}'>
+                                    <i class="fas fa-bolt"></i> Buy now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                if (carouselDots) {
+                    carouselDots.innerHTML = featuredProducts.map((_, idx) => `
+                        <button class="carousel-dot ${idx === currentSlide ? 'active' : ''}" data-slide="${idx}" aria-label="Slide ${idx + 1}"></button>
+                    `).join('');
+
+                    carouselDots.querySelectorAll('.carousel-dot').forEach(dot => {
+                        dot.addEventListener('click', () => {
+                            renderSpotlight(Number(dot.dataset.slide));
+                            restartCarouselAutoplay();
+                        });
+                    });
+                }
+            }
+
+            function restartCarouselAutoplay() {
+                clearInterval(carouselTimer);
+                carouselTimer = setInterval(() => {
+                    renderSpotlight(currentSlide + 1);
+                }, 4800);
+            }
+
+            if (prevSlideBtn) {
+                prevSlideBtn.addEventListener('click', () => {
+                    renderSpotlight(currentSlide - 1);
+                    restartCarouselAutoplay();
+                });
+            }
+            if (nextSlideBtn) {
+                nextSlideBtn.addEventListener('click', () => {
+                    renderSpotlight(currentSlide + 1);
+                    restartCarouselAutoplay();
+                });
+            }
+
+            renderSpotlight(0);
+            restartCarouselAutoplay();
+
+            // 3. Grelha principal e Scroll Reveal
+            const grid = document.getElementById('productGrid');
+            const folderCountBadge = document.getElementById('folderCountBadge');
+
+            function initGridScrollReveal() {
+                const cards = grid.querySelectorAll('.product-card');
+                if (!('IntersectionObserver' in window)) {
+                    cards.forEach((c, i) => {
+                        c.style.setProperty('--stagger', `${Math.min(i * 40, 360)}ms`);
+                        c.classList.add('is-visible');
+                    });
+                    return;
+                }
+
+                let idx = 0;
+                let resetTimer = null;
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.setProperty('--stagger', `${Math.min(idx * 55, 380)}ms`);
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                            idx++;
+                            clearTimeout(resetTimer);
+                            resetTimer = setTimeout(() => { idx = 0; }, 120);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+                cards.forEach(card => observer.observe(card));
+            }
+
+            function renderProducts() {
+                if (!grid) return;
+                if (folderCountBadge) folderCountBadge.textContent = `${products.length} items`;
+
+                grid.innerHTML = products.map(p => {
+                    const priceFmt = p.price.toFixed(2);
+                    const previewBtn = (p.preview && p.preview.trim() !== '') ?
+                        `<button class="btn btn-preview" data-preview='${JSON.stringify({name:p.name, url:p.preview})}'><i class="fas fa-eye"></i> Preview</button>` :
+                        '';
+
+                    return `
+                <div class="product-card" data-product-id="${p.id}">
+                  <div class="card-content">
+                    <div class="img-wrapper">
+                      <img src="${p.image}" alt="${p.name}" loading="lazy"
+                           onerror="this.style.backgroundColor='#101020'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23101020%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%239ea3c7%22%3EImage not found%3C/text%3E%3C/svg%3E';" />
+                    </div>
+                    <div class="product-name">
+                      <span>${p.name}</span>
+                      <span class="price">$${priceFmt}</span>
+                    </div>
+                    <p class="description">${p.description}</p>
+                    <div class="action-group">
+                      ${previewBtn}
+                      <button class="btn btn-buy" data-buy='${JSON.stringify({id:p.id, name:p.name, price:p.price})}'>
+                        <i class="fas fa-bolt"></i> Buy now
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+                }).join('');
+
+                initGridScrollReveal();
+            }
+            renderProducts();
+
+            // Barra de progresso no scroll e botão voltar ao topo
+            const scrollProgress = document.getElementById('scrollProgress');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const mainTopbar = document.getElementById('mainTopbar');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                if (scrollProgress) scrollProgress.style.width = `${pct}%`;
+                if (mainTopbar) mainTopbar.classList.toggle('is-stuck', scrollTop > 20);
+                if (backToTopBtn) backToTopBtn.classList.toggle('visible', scrollTop > 420);
+            }, { passive: true });
+
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Modais
+            const previewModal = document.getElementById('previewModal');
+            const previewTitle = document.getElementById('modalTitle');
+            const previewContent = document.getElementById('previewContent');
+            const closePreview = document.getElementById('closePreviewBtn');
+
+            function openPreview(data) {
+                if (!data || !data.url) return;
+                previewTitle.textContent = data.name || 'Preview';
+                previewContent.innerHTML = '';
+                const url = data.url;
+                if (isVideoUrl(url)) {
+                    const video = document.createElement('video');
+                    video.src = url;
+                    video.controls = true;
+                    video.autoplay = true;
+                    video.muted = true;
+                    video.loop = false;
+                    video.setAttribute('playsinline', '');
+                    video.setAttribute('webkit-playsinline', '');
+                    video.playsInline = true;
+                    video.style.width = '100%';
+                    video.style.borderRadius = '18px';
+                    previewContent.appendChild(video);
+                    video.play().catch(e => console.log('Autoplay error:', e));
+                } else {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = data.name || 'Preview';
+                    img.loading = 'lazy';
+                    img.onerror = () => {
+                        img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23101020%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%239ea3c7%22%3EPreview not available%3C/text%3E%3C/svg%3E';
+                    };
+                    previewContent.appendChild(img);
+                }
+                previewModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closePreviewModal() {
+                previewModal.classList.remove('active');
+                document.body.style.overflow = '';
+                const v = previewContent.querySelector('video');
+                if (v) { v.pause(); v.currentTime = 0; }
+            }
+
+            const buyModal = document.getElementById('buyModal');
+            const buyModalBody = document.getElementById('buyModalBody');
+            const closeBuyBtn = document.getElementById('closeBuyBtn');
+            let currentBuyProduct = null;
+            let buyView = 'options';
+
+            const cryptoNetworks = [
+                { name: 'Bitcoin (BTC)', icon: 'fa-btc' },
+                { name: 'Ethereum (ETH)', icon: 'fa-ethereum' },
+                { name: 'USDT (ERC20)', icon: 'fa-coins' },
+                { name: 'USDT (TRC20)', icon: 'fa-coins' },
+                { name: 'Litecoin (LTC)', icon: 'fa-coins' },
+                { name: 'Dogecoin (DOGE)', icon: 'fa-dog' },
+                { name: 'BNB (BSC)', icon: 'fa-cube' },
+                { name: 'XRP', icon: 'fa-circle' },
+            ];
+
+            function renderBuyModal(product, view = 'options') {
+                currentBuyProduct = product;
+                buyView = view;
+                const priceFmt = product.price.toFixed(2);
+                let html = `
+              <div class="buy-product-info">
+                <span class="buy-name">${product.name}</span>
+                <span class="buy-price">$${priceFmt}</span>
+              </div>
+            `;
+
+                if (view === 'options') {
+                    html += `
+                <div class="payment-options modal-view-animate">
+                  <button class="payment-option-btn" data-method="pix">
+                    <i class="fas fa-qrcode"></i>
+                    <span class="option-label">🇧🇷 Pix</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                  <button class="payment-option-btn" data-method="paypal">
+                    <i class="fab fa-paypal"></i>
+                    <span class="option-label">💸 PayPal</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                  <button class="payment-option-btn" data-method="giftcard">
+                    <i class="fas fa-gift"></i>
+                    <span class="option-label">🎁 Gift Card</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                  <button class="payment-option-btn" data-method="crypto">
+                    <i class="fas fa-coins"></i>
+                    <span class="option-label">₿ Crypto</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                  <button class="payment-option-btn" data-method="card">
+                    <i class="fas fa-credit-card"></i>
+                    <span class="option-label">💳 Card / Bank</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                  <button class="payment-option-btn" data-method="applepay">
+                    <i class="fab fa-apple-pay"></i>
+                    <span class="option-label">🍏 Apple Pay</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                  <button class="payment-option-btn" data-method="googlepay">
+                    <i class="fab fa-google-pay"></i>
+                    <span class="option-label">🍀 Google Pay</span>
+                    <span class="option-arrow"><i class="fas fa-chevron-right"></i></span>
+                  </button>
+                </div>
+                <div style="margin-top: 0.85rem; font-size:0.8rem; color:var(--text-muted); text-align:center;">
+                  <i class="fas fa-lock" style="margin-right:4px;"></i> All payments are securely processed via Telegram DM
+                </div>
+              `;
+                } else if (view === 'crypto') {
+                    const netHtml = cryptoNetworks.map(net => `
+                  <div class="network-item" data-network="${net.name}">
+                    <i class="fab ${net.icon}"></i>
+                    ${net.name}
+                  </div>
+                `).join('');
+
+                    html += `
+                <div class="giftcard-section modal-view-animate">
+                  <div class="gc-title"><i class="fas fa-coins" style="color:var(--accent-secondary);"></i> Choose your Crypto Network</div>
+                  <div class="network-grid">${netHtml}</div>
+                  <button class="back-to-options" id="backToOptions"><i class="fas fa-arrow-left"></i> Back</button>
+                </div>
+              `;
+                } else {
+                    const methodLabels = {
+                        pix: 'Pix',
+                        paypal: 'PayPal',
+                        giftcard: 'Gift Card',
+                        card: 'Card / Bank',
+                        applepay: 'Apple Pay',
+                        googlepay: 'Google Pay'
+                    };
+                    const method = view;
+                    const label = methodLabels[method] || method;
+                    const iconClass = methodIcons[method] || 'fa-credit-card';
+
+                    html += `
+                <div class="dm-proof-section modal-view-animate">
+                  <div class="dm-info">
+                    <i class="fas fa-info-circle" style="color:var(--accent-secondary); margin-right:6px;"></i>
+                    You will be redirected to Telegram with a pre-filled message.<br />
+                    <strong>@${TELEGRAM_USERNAME}</strong> – we'll respond with payment instructions.
+                  </div>
+                  <button class="btn-dm" id="confirmMethodBtn">
+                    <i class="fas ${iconClass}"></i> Proceed with ${label}
+                  </button>
+                  <button class="back-to-options" id="backToOptions"><i class="fas fa-arrow-left"></i> Back</button>
+                  <div style="margin-top:0.65rem; font-size:0.75rem; color:var(--text-muted); text-align:center;">
+                    <i class="fas fa-clock"></i> Pre-filled message – just send!
+                  </div>
+                </div>
+              `;
+                }
+
+                buyModalBody.innerHTML = html;
+
+                if (view === 'options') {
+                    buyModalBody.querySelectorAll('.payment-option-btn[data-method]').forEach(btn => {
+                        btn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            const method = this.dataset.method;
+                            if (currentBuyProduct) {
+                                renderBuyModal(currentBuyProduct, method === 'crypto' ? 'crypto' : method);
+                            }
+                        });
+                    });
+                } else if (view === 'crypto') {
+                    buyModalBody.querySelectorAll('.network-item').forEach(item => {
+                        item.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            const network = this.dataset.network;
+                            if (currentBuyProduct) {
+                                const priceFmt = currentBuyProduct.price.toFixed(2);
+                                const msg =
+                                    `Hello! I'm interested in buying *${currentBuyProduct.name}* for $${priceFmt}. I would like to pay with *Crypto* using network: *${network}*. Please send me the wallet address. Thank you!`;
+                                openTelegramDM(msg);
+                                closeBuyModal();
+                            }
+                        });
+                    });
+                } else {
+                    const confirmBtn = document.getElementById('confirmMethodBtn');
+                    const backBtn = document.getElementById('backToOptions');
+                    if (confirmBtn) {
+                        confirmBtn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            if (currentBuyProduct) {
+                                const priceFmt = currentBuyProduct.price.toFixed(2);
+                                const methodLabels = {
+                                    pix: 'Pix',
+                                    paypal: 'PayPal',
+                                    giftcard: 'Gift Card',
+                                    card: 'Card / Bank',
+                                    applepay: 'Apple Pay',
+                                    googlepay: 'Google Pay'
+                                };
+                                const label = methodLabels[buyView] || buyView;
+                                const msg =
+                                    `Hello! I'm interested in buying *${currentBuyProduct.name}* for $${priceFmt}. I would like to pay with *${label}*. Please send me the payment details. Thank you!`;
+                                openTelegramDM(msg);
+                                closeBuyModal();
+                            }
+                        });
+                    }
+                    if (backBtn) {
+                        backBtn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            if (currentBuyProduct) renderBuyModal(currentBuyProduct, 'options');
+                        });
+                    }
+                }
+            }
+
+            function openBuyModal(product) {
+                if (!product) return;
+                document.getElementById('buyModalTitle').textContent = '💎 Complete your purchase';
+                renderBuyModal(product, 'options');
+                buyModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeBuyModal() {
+                buyModal.classList.remove('active');
+                document.body.style.overflow = '';
+                currentBuyProduct = null;
+                buyView = 'options';
+            }
+
+            document.addEventListener('click', function(e) {
+                const previewBtn = e.target.closest('.btn-preview');
+                if (previewBtn) {
+                    e.preventDefault();
+                    const dataAttr = previewBtn.getAttribute('data-preview');
+                    if (dataAttr) {
+                        try { openPreview(JSON.parse(dataAttr)); } catch (_) {}
+                    }
+                    return;
+                }
+
+                const buyTrigger = e.target.closest('.btn-buy, .marquee-item');
+                if (buyTrigger) {
+                    e.preventDefault();
+                    const dataAttr = buyTrigger.getAttribute('data-buy');
+                    if (dataAttr) {
+                        try {
+                            const prodData = JSON.parse(dataAttr);
+                            const fullProduct = products.find(p => p.id === prodData.id);
+                            openBuyModal(fullProduct || prodData);
+                        } catch (_) {}
+                    }
+                    return;
+                }
+
+                if (e.target === previewModal) closePreviewModal();
+                if (e.target === buyModal) closeBuyModal();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (previewModal.classList.contains('active')) closePreviewModal();
+                    if (buyModal.classList.contains('active')) closeBuyModal();
+                }
+            });
+
+            closePreview.addEventListener('click', closePreviewModal);
+            closeBuyBtn.addEventListener('click', closeBuyModal);
+
+            console.log('⚡ hype folders dark vault loaded');
+        })();
+    </script>
+</body>
+</html>
